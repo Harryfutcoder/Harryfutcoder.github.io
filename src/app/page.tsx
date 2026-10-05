@@ -37,6 +37,9 @@ const researchInterests = [
   "Automated Testing"
 ];
 
+// Keep under-review ICLR work off the public site until it is ready to share.
+const showIclrProjects = false;
+
 export default function Home() {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -341,74 +344,78 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Project 5 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  Reranker Value Is Composition-Dependent: Controlled Evaluation of RAG Cascades
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full text-sm font-semibold border border-violet-100 dark:border-violet-500/20">
-                  Under Review: ICLR 2027
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                Introducing a controlled evidence-compute protocol for evaluating individual stages in multi-stage RAG cascades. Across multiple rerankers, readers, and datasets, semantic coarse stages improve efficiency and often quality, while downstream reranker value depends strongly on the surrounding composition.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-              </div>
-            </motion.div>
+            {showIclrProjects && (
+              <>
+                {/* Project 5 */}
+                <motion.div
+                  variants={springCard}
+                  whileHover={{ y: -8, scale: 1.01 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
+                >
+                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      Reranker Value Is Composition-Dependent: Controlled Evaluation of RAG Cascades
+                    </h3>
+                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full text-sm font-semibold border border-violet-100 dark:border-violet-500/20">
+                      Under Review: ICLR 2027
+                    </span>
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
+                    Introducing a controlled evidence-compute protocol for evaluating individual stages in multi-stage RAG cascades. Across multiple rerankers, readers, and datasets, semantic coarse stages improve efficiency and often quality, while downstream reranker value depends strongly on the surrounding composition.
+                  </p>
+                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
+                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
+                  </div>
+                </motion.div>
 
-            {/* Project 6 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  PermVLA: Factorization Order as a Regularizer for VLA Learning
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-full text-sm font-semibold border border-rose-100 dark:border-rose-500/20">
-                  Under Review: ICLR 2027
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                PermVLA treats action-chunk factorization order as a regularizer for vision-language-action learning. Its causally anchored permutation objective creates multiple conditional prediction tasks from each demonstration, improving left-to-right training across LIBERO, LIBERO-Plus, and CALVIN.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-              </div>
-            </motion.div>
+                {/* Project 6 */}
+                <motion.div
+                  variants={springCard}
+                  whileHover={{ y: -8, scale: 1.01 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
+                >
+                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      PermVLA: Factorization Order as a Regularizer for VLA Learning
+                    </h3>
+                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-full text-sm font-semibold border border-rose-100 dark:border-rose-500/20">
+                      Under Review: ICLR 2027
+                    </span>
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
+                    PermVLA treats action-chunk factorization order as a regularizer for vision-language-action learning. Its causally anchored permutation objective creates multiple conditional prediction tasks from each demonstration, improving left-to-right training across LIBERO, LIBERO-Plus, and CALVIN.
+                  </p>
+                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
+                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
+                  </div>
+                </motion.div>
 
-            {/* Project 7 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  Boundary First, Factors Second: A Checked Interface for Expected-Value Gradients with Parametric Discontinuities
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-full text-sm font-semibold border border-cyan-100 dark:border-cyan-500/20">
-                  Under Review: ICLR 2027
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                Expected-value Factor-Graph Interface (EFGI) is a checked, fail-closed handoff for expected-value gradients with parametric discontinuities. It resolves supported boundaries into an unexpanded fixed-domain expression, reconstructs sparse factors, verifies bucket-elimination replay, and only then applies automatic differentiation—preserving the declared finite quadrature&apos;s value and gradient under stated conditions without full-grid tensorization.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-              </div>
-            </motion.div>
+                {/* Project 7 */}
+                <motion.div
+                  variants={springCard}
+                  whileHover={{ y: -8, scale: 1.01 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
+                >
+                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      Boundary First, Factors Second: A Checked Interface for Expected-Value Gradients with Parametric Discontinuities
+                    </h3>
+                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-full text-sm font-semibold border border-cyan-100 dark:border-cyan-500/20">
+                      Under Review: ICLR 2027
+                    </span>
+                  </div>
+                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
+                    Expected-value Factor-Graph Interface (EFGI) is a checked, fail-closed handoff for expected-value gradients with parametric discontinuities. It resolves supported boundaries into an unexpanded fixed-domain expression, reconstructs sparse factors, verifies bucket-elimination replay, and only then applies automatic differentiation—preserving the declared finite quadrature&apos;s value and gradient under stated conditions without full-grid tensorization.
+                  </p>
+                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
+                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
+                  </div>
+                </motion.div>
+              </>
+            )}
 
           </div>
         </motion.section>
