@@ -1,5 +1,6 @@
 "use client";
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Publications, ResearchExperience } from "./research";
 
@@ -103,12 +104,15 @@ export default function Home() {
               variants={fadeInUp}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full max-w-[360px] md:w-80 lg:w-96 aspect-[3/4] rounded-[2rem] bg-gray-200 dark:bg-gray-800 overflow-hidden shadow-lg border-4 border-white dark:border-white/20"
+              className="w-full max-w-[360px] md:w-80 lg:w-96 rounded-[2rem] bg-gray-200 dark:bg-gray-800 overflow-hidden shadow-lg border-4 border-white dark:border-white/20"
             >
-              <img
-                src="https://github.com/user-attachments/assets/754e0681-f16d-441c-bd55-9abdb0d50bb2"
+              <Image
+                src="/profile.JPG"
                 alt="Portrait photo of Dongsheng Hou"
-                className="w-full h-full object-contain"
+                width={1152}
+                height={1728}
+                preload
+                className="w-full h-auto"
               />
             </motion.div>
 
