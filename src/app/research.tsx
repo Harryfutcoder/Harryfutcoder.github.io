@@ -53,6 +53,10 @@ const experience = [
   {
     institution: "University of Wisconsin–Madison",
     affiliation: "wisconsin",
+    appointment: {
+      period: "Spring 2027 · Upcoming",
+      role: "Visiting Student Researcher",
+    },
     description: (
       <>
         <strong className="mb-1 block font-semibold text-gray-900 dark:text-white">
@@ -62,7 +66,7 @@ const experience = [
         <a href="https://pages.cs.wisc.edu/~jphanna/" target="_blank" rel="noreferrer" className={link}>
           Prof. Josiah P. Hanna
         </a>
-        , I study how to transfer policies learned in simulation to the real world.
+        , I will study how to transfer policies learned in simulation to the real world.
       </>
     ),
     topics: ["Sim2Real", "Reinforcement Learning (RL)"],
@@ -70,6 +74,7 @@ const experience = [
   {
     institution: "SUSTech Software Quality Lab",
     affiliation: "sqlab",
+    appointment: null,
     description: (
       <>
         I work under the supervision of{" "}
@@ -88,12 +93,20 @@ export function ResearchExperience() {
     <section id="research" className="mb-24 scroll-mt-24">
       <h2 className={heading}>Research Experience</h2>
       <div className="grid gap-6 md:grid-cols-2">
-        {experience.map(({ institution, affiliation, description, topics }) => (
+        {experience.map(({ institution, affiliation, appointment, description, topics }) => (
           <article key={institution} className={`${card} flex flex-col rounded-[2rem] p-6 lg:p-8`}>
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-xl font-bold tracking-tight text-balance">{institution}</h3>
               <Affiliation id={affiliation} />
             </div>
+            {appointment && (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                <span>{appointment.period}</span>
+                <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-800 dark:bg-white/10 dark:text-gray-100">
+                  {appointment.role}
+                </span>
+              </div>
+            )}
             <p className="mt-4 mb-5 leading-relaxed text-gray-600 dark:text-gray-300 [&_a]:whitespace-nowrap">{description}</p>
             <div className="mt-auto flex flex-wrap gap-2">
               {topics.map(topic => (
