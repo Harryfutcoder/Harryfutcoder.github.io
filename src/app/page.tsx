@@ -1,6 +1,7 @@
 "use client";
 import { motion, Variants } from "framer-motion";
 import { useEffect, useState } from "react";
+import { Publications, ResearchExperience } from "./research";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -37,9 +38,6 @@ const researchInterests = [
   "Automated Testing"
 ];
 
-// Keep under-review ICLR work off the public site until it is ready to share.
-const showIclrProjects = false;
-
 export default function Home() {
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -62,14 +60,15 @@ export default function Home() {
     <div className="bg-gray-50 dark:bg-black min-h-screen font-sans text-gray-900 dark:text-white selection:bg-blue-200 dark:selection:bg-blue-800 transition-colors duration-300">
       {/* Nav */}
       <nav className="fixed top-0 w-full z-50 bg-gray-50/80 dark:bg-black/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/10">
-        <div className="max-w-[1000px] mx-auto px-6 h-14 flex items-center justify-between text-[13px] font-medium tracking-wide">
-          <span className="text-lg font-bold tracking-tight">Dongsheng Hou</span>
-          <div className="flex items-center gap-6">
-            <div className="space-x-8 opacity-80 hidden sm:block">
-              <a href="#about" className="hover:text-blue-500 transition">About</a>
-              <a href="#research" className="hover:text-blue-500 transition">Research</a>
-              <a href="#interests" className="hover:text-blue-500 transition">Interests</a>
-              <a href="#contact" className="hover:text-blue-500 transition">Contact</a>
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-[13px] font-medium tracking-wide">
+          <span className="text-base sm:text-lg font-bold tracking-tight">Dongsheng Hou</span>
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-6">
+            <div className="flex gap-3 sm:gap-5 md:gap-8 opacity-80">
+              <a href="#about" className="hidden sm:inline hover:text-blue-500 transition">About</a>
+              <a href="#research" className="hidden min-[375px]:inline hover:text-blue-500 transition">Research</a>
+              <a href="#publications" className="hover:text-blue-500 transition">Publications</a>
+              <a href="#interests" className="hidden sm:inline hover:text-blue-500 transition">Interests</a>
+              <a href="#contact" className="hidden sm:inline hover:text-blue-500 transition">Contact</a>
             </div>
             <button
               onClick={toggleDark}
@@ -179,7 +178,7 @@ export default function Home() {
             className="md:col-span-2 backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-10 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 transition-shadow"
           >
             <h3 className="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">Background</h3>
-            <h2 className="text-3xl font-bold tracking-tight mb-6">Education & Lab</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-6">Education</h2>
             <div className="space-y-4">
               <div>
                 <p className="font-semibold text-lg">Southern University of Science and Technology (SUSTech)</p>
@@ -188,10 +187,6 @@ export default function Home() {
               <div>
                 <p className="font-semibold text-lg">Shenzhen Middle School</p>
                 <p className="text-gray-500 dark:text-gray-400">High School • Class of 2024</p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 dark:border-white/10">
-                <p className="font-semibold text-lg text-blue-600 dark:text-blue-400">SUSTech Software Quality Lab</p>
-                <p className="text-gray-500 dark:text-gray-400">Current Researcher</p>
               </div>
             </div>
           </motion.div>
@@ -217,208 +212,8 @@ export default function Home() {
           </motion.div>
         </motion.section>
 
-        {/* Research Projects Section */}
-        <motion.section
-          id="research"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="mb-24"
-        >
-          <motion.h2
-            variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold tracking-tight mb-10 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-500 dark:from-white dark:to-gray-400"
-          >
-            Current Research
-          </motion.h2>
-
-          <div className="space-y-6">
-            {/* Project 1 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  <span className="text-3xl md:text-4xl font-black">S</span>HAPLEY
-                  <span className="text-3xl md:text-4xl font-black">C</span>ONTEXT
-                  <span className="text-3xl md:text-4xl font-black">P</span>RUNING: A Cooperative Game Perspective for Context Reranking and Pruning
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold border border-blue-100 dark:border-blue-500/20">
-                  Submitted: NeurIPS 2026
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                Framing context reranking and pruning as a cooperative game to surface high-value evidence with Shapley-style contributions.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> First Author <br/>
-                <span className="text-gray-800 dark:text-gray-300">Collaborators:</span> Yanqiao Chen, Yuhan Rui
-              </div>
-              <div className="mt-4">
-                <a href="https://arxiv.org/abs/2607.16209" target="_blank" rel="noreferrer" className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                  arXiv:2607.16209
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Project 2 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  From Spatial to Spectral: An Efficient, Frequency-Guided Feature Representation Learner for Small Object Detection
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 rounded-full text-sm font-semibold border border-sky-100 dark:border-sky-500/20">
-                  Submitted: NeurIPS 2026
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                TL;DR: From Spatial to Spectral, we introduce a plug-and-play Decompose–Enhance–Reconstruct (DER) operator instantiated in the backbone/neck/head to preserve high-frequency cues for efficient small-object detection across diverse detectors.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Second Author
-              </div>
-              <div className="mt-4">
-                <a href="https://arxiv.org/abs/2606.23825" target="_blank" rel="noreferrer" className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                  arXiv:2606.23825
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Project 3 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  BCPPO: Bachelier-Inspired Constrained Proximal Policy Optimization for Tail-Risk-Aware Safe Reinforcement Learning
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full text-sm font-semibold border border-amber-100 dark:border-amber-500/20">
-                  Under Review: AAAI 2027
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                BCPPO combines constrained PPO with bootstrapped cost-critic disagreement and a Bachelier-inspired expected-excess penalty, encouraging caution around uncertain cost predictions while preserving standard critic learning and policy-only deployment.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-              </div>
-              <div className="mt-4">
-                <a href="https://arxiv.org/abs/2608.30283" target="_blank" rel="noreferrer" className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                  arXiv:2608.30283
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Project 4 */}
-            <motion.div
-              variants={springCard}
-              whileHover={{ y: -8, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  WebCover: Marginal Coverage Gain-Guided Submodular RL for Efficient Web Testing
-                </h3>
-                <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full text-sm font-semibold border border-emerald-100 dark:border-emerald-500/20">
-                  Under Review: ICSE 2027
-                </span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                WebCover frames automated web GUI testing as submodular reinforcement learning, rewarding marginal coverage gains and prioritizing untried actions to reduce redundant interactions and improve coverage within fixed testing budgets.
-              </p>
-              <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-              </div>
-            </motion.div>
-
-            {showIclrProjects && (
-              <>
-                {/* Project 5 */}
-                <motion.div
-                  variants={springCard}
-                  whileHover={{ y: -8, scale: 1.01 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      Reranker Value Is Composition-Dependent: Controlled Evaluation of RAG Cascades
-                    </h3>
-                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full text-sm font-semibold border border-violet-100 dark:border-violet-500/20">
-                      Under Review: ICLR 2027
-                    </span>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                    Introducing a controlled evidence-compute protocol for evaluating individual stages in multi-stage RAG cascades. Across multiple rerankers, readers, and datasets, semantic coarse stages improve efficiency and often quality, while downstream reranker value depends strongly on the surrounding composition.
-                  </p>
-                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-                  </div>
-                </motion.div>
-
-                {/* Project 6 */}
-                <motion.div
-                  variants={springCard}
-                  whileHover={{ y: -8, scale: 1.01 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      PermVLA: Factorization Order as a Regularizer for VLA Learning
-                    </h3>
-                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-full text-sm font-semibold border border-rose-100 dark:border-rose-500/20">
-                      Under Review: ICLR 2027
-                    </span>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                    PermVLA treats action-chunk factorization order as a regularizer for vision-language-action learning. Its causally anchored permutation objective creates multiple conditional prediction tasks from each demonstration, improving left-to-right training across LIBERO, LIBERO-Plus, and CALVIN.
-                  </p>
-                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-                  </div>
-                </motion.div>
-
-                {/* Project 7 */}
-                <motion.div
-                  variants={springCard}
-                  whileHover={{ y: -8, scale: 1.01 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="backdrop-blur-xl bg-white/70 dark:bg-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 dark:border-white/10 hover:shadow-xl dark:hover:shadow-white/5 group transition-shadow"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                    <h3 className="text-2xl font-bold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      Boundary First, Factors Second: A Checked Interface for Expected-Value Gradients with Parametric Discontinuities
-                    </h3>
-                    <span className="mt-2 md:mt-0 md:ml-6 inline-block shrink-0 whitespace-nowrap px-4 py-1.5 bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-full text-sm font-semibold border border-cyan-100 dark:border-cyan-500/20">
-                      Under Review: ICLR 2027
-                    </span>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400 text-lg mb-4 leading-relaxed">
-                    Expected-value Factor-Graph Interface (EFGI) is a checked, fail-closed handoff for expected-value gradients with parametric discontinuities. It resolves supported boundaries into an unexpanded fixed-domain expression, reconstructs sparse factors, verifies bucket-elimination replay, and only then applies automatic differentiation—preserving the declared finite quadrature&apos;s value and gradient under stated conditions without full-grid tensorization.
-                  </p>
-                  <div className="text-sm font-medium text-gray-400 dark:text-gray-500">
-                    <span className="text-gray-800 dark:text-gray-300">Role:</span> Co-First Author
-                  </div>
-                </motion.div>
-              </>
-            )}
-
-          </div>
-        </motion.section>
+        <ResearchExperience />
+        <Publications />
 
         {/* Research Interests Section */}
         <motion.section
