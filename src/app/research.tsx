@@ -55,6 +55,9 @@ const experience = [
     affiliation: "wisconsin",
     description: (
       <>
+        <strong className="mb-1 block font-semibold text-gray-900 dark:text-white">
+          Prediction and Action Lab (PAL)
+        </strong>
         Under the guidance of{" "}
         <a href="https://pages.cs.wisc.edu/~jphanna/" target="_blank" rel="noreferrer" className={link}>
           Prof. Josiah P. Hanna
