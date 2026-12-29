@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { preprints } from "./publications";
+import { Icon } from "./icons";
 
 const affiliations = {
   wisconsin: {
@@ -8,6 +9,12 @@ const affiliations = {
     url: "https://www.wisc.edu/",
     image: "/affiliations/uw-madison-seal.png",
     style: "object-contain mix-blend-multiply dark:invert dark:mix-blend-screen",
+  },
+  xsquare: {
+    name: "X Square Robot",
+    url: "https://x2robot.com/en",
+    image: "/affiliations/x-square.png",
+    style: "object-contain scale-[1.85] mix-blend-multiply dark:invert dark:mix-blend-screen",
   },
   sustech: {
     name: "Southern University of Science and Technology",
@@ -38,32 +45,69 @@ function Affiliation({ id }: { id: keyof typeof affiliations }) {
       aria-label={name}
       target="_blank"
       rel="noreferrer"
-      className="relative block size-8 shrink-0 overflow-hidden sm:size-10 motion-safe:transition-transform hover:scale-105"
+      className="affiliation"
     >
       <Image src={image} alt="" fill sizes="40px" className={style} />
     </a>
   );
 }
 
-const heading = "mb-9 text-center text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-500 dark:from-white dark:to-gray-400";
-const card = "border border-gray-100 dark:border-white/10 bg-white/70 dark:bg-white/5 shadow-sm hover:shadow-md transition-shadow";
-const link = "text-blue-600 dark:text-blue-400 hover:underline underline-offset-4";
+const wisconsinVisit = {
+  institution: "University of Wisconsin–Madison",
+  lab: "Prediction and Action Lab (PAL)",
+  period: "Spring 2027 · Upcoming",
+  role: "Visiting Student Researcher",
+};
+
+const education = [
+  {
+    institution: wisconsinVisit.institution,
+    program: `${wisconsinVisit.role} · ${wisconsinVisit.lab}`,
+    period: wisconsinVisit.period,
+  },
+  {
+    institution: "Southern University of Science and Technology (SUSTech)",
+    program: "Undergraduate · Computer Science and Engineering",
+    period: "Class of 2028",
+  },
+  {
+    institution: "Shenzhen Middle School",
+    program: "High School",
+    period: "Class of 2024",
+  },
+];
+
+export function Education() {
+  return (
+    <section id="education" className="section split wrap education">
+      <h2 className="section-title">Education</h2>
+      <ul>
+        {education.map(({ institution, program, period }) => (
+          <li key={institution}>
+            <div>
+              <h3>{institution}</h3>
+              <p>{program}</p>
+            </div>
+            <span>{period}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 const experience = [
   {
-    institution: "University of Wisconsin–Madison",
+    title: wisconsinVisit.institution,
     affiliation: "wisconsin",
-    appointment: {
-      period: "Spring 2027 · Upcoming",
-      role: "Visiting Student Researcher",
-    },
+    appointment: wisconsinVisit,
     description: (
       <>
-        <strong className="mb-1 block font-semibold text-gray-900 dark:text-white">
-          Prediction and Action Lab (PAL)
+        <strong className="lab-name">
+          {wisconsinVisit.lab}
         </strong>
         Under the guidance of{" "}
-        <a href="https://pages.cs.wisc.edu/~jphanna/" target="_blank" rel="noreferrer" className={link}>
+        <a href="https://pages.cs.wisc.edu/~jphanna/" target="_blank" rel="noreferrer">
           Prof. Josiah P. Hanna
         </a>
         , I will study how to transfer policies learned in simulation to the real world.
@@ -72,13 +116,13 @@ const experience = [
     topics: ["Sim2Real", "Reinforcement Learning (RL)"],
   },
   {
-    institution: "SUSTech Software Quality Lab",
+    title: "SUSTech Software Quality Lab",
     affiliation: "sqlab",
-    appointment: null,
+    appointment: { period: "Current", role: "Undergraduate Researcher" },
     description: (
       <>
         I work under the supervision of{" "}
-        <a href="https://yepangliu.github.io/" target="_blank" rel="noreferrer" className={link}>
+        <a href="https://yepangliu.github.io/" target="_blank" rel="noreferrer">
           Prof. Yepang Liu
         </a>
         . My work on WebCover uses reinforcement learning to explore untested parts of web applications.
@@ -86,35 +130,36 @@ const experience = [
     ),
     topics: ["Software Engineering", "Automated Testing"],
   },
+  {
+    title: "X Square Robot Hackathon",
+    affiliation: "xsquare",
+    appointment: { period: "2026", role: "Team Member" },
+    description: "At the hackathon in Shenzhen, my team built an agentic system for the Quanta X1 Pro robot using WALL-OSS-1.0 and X Square’s robot API.",
+    topics: ["Robot Learning", "Embodied AI"],
+  },
 ] as const;
 
 export function ResearchExperience() {
   return (
-    <section id="research" className="mb-24 scroll-mt-24">
-      <h2 className={heading}>Research Experience</h2>
-      <div className="grid gap-6 md:grid-cols-2">
-        {experience.map(({ institution, affiliation, appointment, description, topics }) => (
-          <article key={institution} className={`${card} flex flex-col rounded-[2rem] p-6 lg:p-8`}>
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-xl font-bold tracking-tight text-balance">{institution}</h3>
+    <section id="research" className="section split wrap research">
+      <h2 className="section-title">Research Experience</h2>
+      <div className="entries">
+        {experience.map(({ title, affiliation, appointment, description, topics }) => (
+          <article key={title}>
+            <div className="entry-heading">
+              <div>
+                <p className="position">
+                  <span>{appointment.period}</span>
+                  <span>{appointment.role}</span>
+                </p>
+                <h3>{title}</h3>
+              </div>
               <Affiliation id={affiliation} />
             </div>
-            {appointment && (
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                <span>{appointment.period}</span>
-                <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-800 dark:bg-white/10 dark:text-gray-100">
-                  {appointment.role}
-                </span>
-              </div>
-            )}
-            <p className="mt-4 mb-5 leading-relaxed text-gray-600 dark:text-gray-300 [&_a]:whitespace-nowrap">{description}</p>
-            <div className="mt-auto flex flex-wrap gap-2">
-              {topics.map(topic => (
-                <span key={topic} className="rounded-full bg-blue-50 dark:bg-blue-500/10 px-2.5 lg:px-3 py-1 text-xs lg:text-sm font-medium text-blue-700 dark:text-blue-300">
-                  {topic}
-                </span>
-              ))}
-            </div>
+            <p className="research-copy">{description}</p>
+            <ul className="topics">
+              {topics.map(topic => <li key={topic}>{topic}</li>)}
+            </ul>
           </article>
         ))}
       </div>
@@ -122,56 +167,61 @@ export function ResearchExperience() {
   );
 }
 
+export function ScholarLink() {
+  return (
+    <a className="scholar-link" href="https://scholar.google.com/citations?user=m9LGjUcAAAAJ&hl=en" target="_blank" rel="noreferrer">
+      Google Scholar <Icon name="external" size={15} />
+    </a>
+  );
+}
+
 export function Publications() {
   return (
-    <section id="publications" className="mb-24 scroll-mt-24">
-      <h2 className={heading}>Publications</h2>
-      <h3 id="preprints" className="mb-4 scroll-mt-20 text-2xl font-semibold tracking-tight">Preprints</h3>
-      <div className="space-y-4">
+    <section id="publications" className="section split wrap publications">
+      <div className="publications-heading">
+        <h2 className="section-title">Publications</h2>
+        <h3 id="preprints">Preprints</h3>
+        <ScholarLink />
+      </div>
+      <div className="entries">
         {preprints.map(paper => {
           const url = `https://arxiv.org/abs/${paper.arxiv}`;
           return (
-            <article key={paper.arxiv} className={`${card} rounded-3xl p-5 sm:px-7 sm:py-6`}>
-              <div className="float-right ml-3 sm:ml-6 flex gap-1 max-sm:flex-col">
+            <article key={paper.arxiv}>
+              <div className="paper-marks">
                 <Affiliation id="sustech" />
                 {paper.lab && <Affiliation id={paper.lab} />}
               </div>
-              {paper.review && <p className="mb-1 text-sm font-medium text-sky-700 dark:text-sky-300">{paper.review}</p>}
-              <h4 className="text-lg font-semibold leading-snug tracking-tight text-pretty">
-                <a href={url} target="_blank" rel="noreferrer" className="underline decoration-gray-300 dark:decoration-gray-700 decoration-1 underline-offset-4 hover:text-blue-600 dark:hover:text-blue-400 hover:decoration-current">
-                  {paper.title}
-                </a>
+              {paper.review && <p className="paper-review">{paper.review}</p>}
+              <h4>
+                <a href={url} target="_blank" rel="noreferrer">{paper.title}</a>
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300 text-pretty">
+              <p className="authors">
                 {paper.authors.map((author, index) => (
                   <Fragment key={author}>
                     {index > 0 && ", "}
-                    <span className="whitespace-nowrap">
-                      {author === "Dongsheng Hou" ? <strong className="text-gray-900 dark:text-white">{author}</strong> : author}
-                    </span>
+                    <span>{author === "Dongsheng Hou" ? <strong>{author}</strong> : author}</span>
                   </Fragment>
                 ))}
-                <span className="whitespace-nowrap"> · {paper.year}</span>
+                <span> · {paper.year}</span>
               </p>
-              <details className="group mt-3 text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
-                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  {paper.summary}{" "}
-                  <span className={`${link} inline-flex items-center gap-1 font-medium group-hover:underline`}>
-                    Abstract
-                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 group-open:rotate-180">
-                      <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </summary>
-                <div className="mt-4 space-y-3 border-t border-gray-200 dark:border-white/10 pt-4">
-                  <p>{paper.abstract}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{paper.contributions}</p>
-                  <p className="text-sm">
-                    <a href={url} target="_blank" rel="noreferrer" className={link}>arXiv:{paper.arxiv}</a>
-                    {paper.versionNote && <> · {paper.versionNote}</>}
-                  </p>
-                </div>
-              </details>
+              <p className="paper-summary">{paper.summary}</p>
+              <div className="paper-actions">
+                <a className="paper-link" href={url} target="_blank" rel="noreferrer">
+                  arXiv <Icon name="external" size={13} />
+                </a>
+                <details>
+                  <summary><Icon name="plus" size={15} /> Abstract</summary>
+                  <div className="abstract">
+                    <p>{paper.abstract}</p>
+                    <p>{paper.contributions}</p>
+                    <p>
+                      <a href={url} target="_blank" rel="noreferrer">arXiv:{paper.arxiv}</a>
+                      {paper.versionNote && <> · {paper.versionNote}</>}
+                    </p>
+                  </div>
+                </details>
+              </div>
             </article>
           );
         })}

@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://harryfutcoder.github.io"),
   title: "Dongsheng Hou",
+  icons: { icon: "data:," },
   description:
     "Dongsheng Hou's personal website and research portfolio in reinforcement learning, robot learning, information retrieval, and software engineering.",
   alternates: {
@@ -36,12 +27,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          try {
+            const saved = localStorage.getItem("theme");
+            if (saved) dark = saved === "dark";
+          } catch {}
+          document.documentElement.classList.toggle("dark", dark);
+        ` }} />
+      </head>
+      <body className={GeistSans.variable}>{children}</body>
     </html>
   );
 }
